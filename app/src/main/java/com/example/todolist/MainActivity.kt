@@ -100,8 +100,33 @@ fun GorevEkrani() {
         gorevleriKaydet(context, gorevler)
     }
 
+    var onayGoster by remember { mutableStateOf(false) }
+
+    if (onayGoster) {
+        AlertDialog(
+            onDismissRequest = { onayGoster = false },
+            title = { Text("Tümünü temizle") },
+            text = { Text("Bütün görevler silinecek. Bu işlem geri alınamaz.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    gorevler.clear()
+                    onayGoster = false
+                }) { Text("Temizle", color = Mercan) }
+            },
+            dismissButton = {
+                TextButton(onClick = { onayGoster = false }) { Text("Vazgeç") }
+            }
+        )
+    }
+
     Scaffold(
-        topBar = { Baslik(gorevler.count { it.tamamlandi }, gorevler.size) },
+        topBar = {
+            Baslik(
+                biten = gorevler.count { it.tamamlandi },
+                toplam = gorevler.size,
+                onTemizle = { onayGoster = true }
+            )
+        },
         bottomBar = {
             Row(
                 modifier = Modifier.navigationBarsPadding().imePadding().padding(16.dp),
@@ -162,7 +187,7 @@ fun GorevEkrani() {
 
 // Üstteki lacivert alan ve ilerleme çubuğu
 @Composable
-fun Baslik(biten: Int, toplam: Int) {
+fun Baslik(biten: Int, toplam: Int, onTemizle: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -179,6 +204,12 @@ fun Baslik(biten: Int, toplam: Int) {
             trackColor = Color.White.copy(alpha = 0.2f),
             modifier = Modifier.fillMaxWidth().height(10.dp)
         )
+        // Buton yalnızca listede görev varken görünür
+        if (toplam > 0) {
+            TextButton(onClick = onTemizle, modifier = Modifier.align(Alignment.End)) {
+                Text("Tümünü temizle", color = Color.White)
+            }
+        }
     }
 }
 
