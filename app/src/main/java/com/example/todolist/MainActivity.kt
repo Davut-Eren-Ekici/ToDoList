@@ -1,6 +1,10 @@
 package com.example.todolist
 
+import android.content.Context
 import android.os.Bundle
+import androidx.compose.ui.platform.LocalContext
+import org.json.JSONArray
+import org.json.JSONObject
 import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -24,6 +28,34 @@ import androidx.compose.ui.unit.dp
 
 // Tek bir görevin bilgileri
 data class Gorev(val id: Int, val baslik: String, val tamamlandi: Boolean = false)
+
+// Görevleri telefona JSON olarak kaydeder
+fun gorevleriKaydet(context: Context, gorevler: List<Gorev>) {
+    val dizi = JSONArray()
+    gorevler.forEach {
+        dizi.put(
+            JSONObject()
+                .put("id", it.id)
+                .put("baslik", it.baslik)
+                .put("tamamlandi", it.tamamlandi)
+        )
+    }
+    context.getSharedPreferences("gorevler", Context.MODE_PRIVATE)
+        .edit()
+        .putString("liste", dizi.toString())
+        .apply()
+}
+
+// Kaydedilen görevleri geri okur
+fun gorevleriYukle(context: Context): List<Gorev> {
+    val metin = context.getSharedPreferences("gorevler", Context.MODE_PRIVATE)
+        .getString("liste", null) ?: return emptyList()
+    val dizi = JSONArray(metin)
+    return List(dizi.length()) { i ->
+        val nesne = dizi.getJSONObject(i)
+        Gorev(nesne.getInt("id"), nesne.getString("baslik"), nesne.getBoolean("tamamlandi"))
+    }
+}
 
 // Uygulamanın renkleri
 private val Lacivert = Color(0xFF1F2A5C)
@@ -54,9 +86,19 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun GorevEkrani() {
-    val gorevler = remember { mutableStateListOf<Gorev>() }
+    val context = LocalContext.current
+    val gorevler = remember {
+        mutableStateListOf<Gorev>().apply { addAll(gorevleriYukle(context)) }
+    }
     var yeniGorev by remember { mutableStateOf("") }
-    var sonrakiId by remember { mutableIntStateOf(0) }
+    var sonrakiId by remember {
+        mutableIntStateOf((gorevler.maxOfOrNull { it.id } ?: -1) + 1)
+    }
+
+    // Liste her değiştiğinde otomatik kaydet
+    LaunchedEffect(gorevler.toList()) {
+        gorevleriKaydet(context, gorevler)
+    }
 
     Scaffold(
         topBar = { Baslik(gorevler.count { it.tamamlandi }, gorevler.size) },
