@@ -26,10 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
-// Tek bir görevin bilgileri
 data class Gorev(val id: Int, val baslik: String, val tamamlandi: Boolean = false)
 
-// Görevleri telefona JSON olarak kaydeder
 fun gorevleriKaydet(context: Context, gorevler: List<Gorev>) {
     val dizi = JSONArray()
     gorevler.forEach {
@@ -46,7 +44,6 @@ fun gorevleriKaydet(context: Context, gorevler: List<Gorev>) {
         .apply()
 }
 
-// Kaydedilen görevleri geri okur
 fun gorevleriYukle(context: Context): List<Gorev> {
     val metin = context.getSharedPreferences("gorevler", Context.MODE_PRIVATE)
         .getString("liste", null) ?: return emptyList()
@@ -95,7 +92,6 @@ fun GorevEkrani() {
         mutableIntStateOf((gorevler.maxOfOrNull { it.id } ?: -1) + 1)
     }
 
-    // Liste her değiştiğinde otomatik kaydet
     LaunchedEffect(gorevler.toList()) {
         gorevleriKaydet(context, gorevler)
     }
@@ -185,7 +181,6 @@ fun GorevEkrani() {
     }
 }
 
-// Üstteki lacivert alan ve ilerleme çubuğu
 @Composable
 fun Baslik(biten: Int, toplam: Int, onTemizle: () -> Unit) {
     Column(
@@ -204,7 +199,6 @@ fun Baslik(biten: Int, toplam: Int, onTemizle: () -> Unit) {
             trackColor = Color.White.copy(alpha = 0.2f),
             modifier = Modifier.fillMaxWidth().height(10.dp)
         )
-        // Buton yalnızca listede görev varken görünür
         if (toplam > 0) {
             TextButton(onClick = onTemizle, modifier = Modifier.align(Alignment.End)) {
                 Text("Tümünü temizle", color = Color.White)
