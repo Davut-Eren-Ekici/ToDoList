@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
+
 data class Gorev(val id: Int, val baslik: String, val tamamlandi: Boolean = false)
 
 fun gorevleriKaydet(context: Context, gorevler: List<Gorev>) {
@@ -54,7 +55,6 @@ fun gorevleriYukle(context: Context): List<Gorev> {
     }
 }
 
-// Uygulamanın renkleri
 private val Lacivert = Color(0xFF1F2A5C)
 private val Mercan = Color(0xFFFF6B5E)
 
@@ -125,7 +125,10 @@ fun GorevEkrani() {
         },
         bottomBar = {
             Row(
-                modifier = Modifier.navigationBarsPadding().imePadding().padding(16.dp),
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .imePadding()
+                    .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
@@ -155,14 +158,18 @@ fun GorevEkrani() {
     ) { innerPadding ->
         if (gorevler.isEmpty()) {
             Box(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
                 Text("Listen boş. İlk görevini aşağıdan ekle.")
             }
         } else {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -197,7 +204,9 @@ fun Baslik(biten: Int, toplam: Int, onTemizle: () -> Unit) {
             progress = { if (toplam == 0) 0f else biten.toFloat() / toplam },
             color = Mercan,
             trackColor = Color.White.copy(alpha = 0.2f),
-            modifier = Modifier.fillMaxWidth().height(10.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(10.dp)
         )
         if (toplam > 0) {
             TextButton(onClick = onTemizle, modifier = Modifier.align(Alignment.End)) {
