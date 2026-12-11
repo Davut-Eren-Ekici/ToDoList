@@ -65,12 +65,15 @@ private val AcikTema = lightColorScheme(
 private val KoyuTema = darkColorScheme(
     primary = Color(0xFFAFBCFF), background = Color(0xFF0F1328),
     surface = Color(0xFF1B2140), onSurface = Color(0xFFE8EAF6)
+
 )
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
+
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         )
         setContent {
