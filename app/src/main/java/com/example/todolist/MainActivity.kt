@@ -351,7 +351,12 @@ fun GorevSatiri(gorev: Gorev, onDurumDegisti: (Boolean) -> Unit, onSil: () -> Un
                 contentAlignment = Alignment.Center
             ) {
                 if (gorev.tamamlandi) {
-                    Text("✓", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = renkler.onPrimary)
+                    Text(
+                        "✓",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = renkler.onPrimary
+                    )
                 }
             }
             Spacer(Modifier.width(14.dp))
