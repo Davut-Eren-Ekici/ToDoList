@@ -33,10 +33,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// Tek bir görevin bilgileri
+
 data class Gorev(val id: Int, val baslik: String, val tamamlandi: Boolean = false)
 
-// ---------- Kayıt işlemleri ----------
+
 
 fun gorevleriKaydet(context: Context, gorevler: List<Gorev>) {
     val dizi = JSONArray()
@@ -64,7 +64,7 @@ fun gorevleriYukle(context: Context): List<Gorev> {
     }
 }
 
-// ---------- Renkler ----------
+
 
 private val Ana = Color(0xFF4263EB)
 private val AnaAcik = Color(0xFF748FFC)
@@ -102,7 +102,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// ---------- Ana ekran ----------
+
 
 @Composable
 fun GorevEkrani() {
@@ -116,7 +116,7 @@ fun GorevEkrani() {
     }
     var onayGoster by remember { mutableStateOf(false) }
 
-    // Liste her değiştiğinde otomatik kaydet
+
     LaunchedEffect(gorevler.toList()) {
         gorevleriKaydet(context, gorevler)
     }
@@ -228,9 +228,7 @@ fun GorevEkrani() {
     }
 }
 
-// ---------- Parçalar ----------
 
-// Üst bölüm: tarih, karşılama, profil dairesi ve ilerleme kartı
 @Composable
 fun Ust(biten: Int, toplam: Int) {
     val tarih = remember {
@@ -257,7 +255,7 @@ fun Ust(biten: Int, toplam: Int) {
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            // Profil fotoğrafı için ayrılan alan (bir sonraki adımda fotoğraf gelecek)
+
             Box(
                 modifier = Modifier
                     .size(48.dp)
